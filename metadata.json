@@ -1,0 +1,6 @@
+{
+  "name": "CipherDesk",
+  "description": "High-contrast open-source web chat UI for any OpenAI-compatible API with SSE streaming, syntax-highlighted Markdown, and Demo mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
