@@ -82,6 +82,7 @@ export interface ApiSettings {
   savedModels: SavedModelProfile[];
   activeProfileId: string | null;
   theme: ThemeSettings;
+  soundEffectsMuted: boolean;
 }
 
 export interface ModelInfo {

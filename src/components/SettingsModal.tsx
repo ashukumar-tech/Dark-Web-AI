@@ -9,10 +9,19 @@ import {
   Palette,
   RotateCcw,
   Trash2,
+  Volume2,
+  VolumeX,
   X,
   XCircle,
 } from 'lucide-react';
 import { buildEndpointUrl, testModelsEndpoint } from '../lib/openaiClient';
+import {
+  isSoundEffectsSupported,
+  playMessageSend,
+  playStreamComplete,
+  playUiClick,
+  setSoundEffectsMuted,
+} from '../lib/soundEffects';
 import { SPEECH_LANGUAGES } from '../lib/speech';
 import { matchSystemPromptPresetId, SYSTEM_PROMPT_PRESETS } from '../lib/storage';
 import {
@@ -71,6 +80,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   const handleCancel = () => {
     applyThemeToDocument(settings.theme);
+    setSoundEffectsMuted(settings.soundEffectsMuted);
     onClose();
   };
 
@@ -79,12 +89,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         applyThemeToDocument(settings.theme);
+        setSoundEffectsMuted(settings.soundEffectsMuted);
         onClose();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose, settings.theme]);
+  }, [open, onClose, settings.theme, settings.soundEffectsMuted]);
 
   if (!open) return null;
 
@@ -625,6 +636,91 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 }
                 className="w-full accent-[#E11D48]"
               />
+            </div>
+
+            {/* Subtle Cyberpunk UI Sound Effects */}
+            <div className="rounded-lg border border-zinc-800/80 bg-[#08090C] p-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    {draft.soundEffectsMuted ? (
+                      <VolumeX className="h-3.5 w-3.5 text-zinc-500 shrink-0" />
+                    ) : (
+                      <Volume2 className="h-3.5 w-3.5 text-[#E11D48] shrink-0" />
+                    )}
+                    <span className="text-xs font-medium text-zinc-200">
+                      Cyberpunk UI Sound Effects
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[11px] text-zinc-500">
+                    {isSoundEffectsSupported()
+                      ? 'Synthesized Web Audio tones on button clicks, prompt send, and stream completion.'
+                      : 'Web Audio API is unavailable in this browser environment.'}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  data-sound="silent"
+                  disabled={!isSoundEffectsSupported()}
+                  aria-pressed={draft.soundEffectsMuted}
+                  onClick={() => {
+                    const nextMuted = !draft.soundEffectsMuted;
+                    setDraft((prev) => ({ ...prev, soundEffectsMuted: nextMuted }));
+                    setSoundEffectsMuted(nextMuted);
+                    if (!nextMuted) {
+                      playUiClick();
+                    }
+                  }}
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors disabled:opacity-40 whitespace-nowrap shrink-0 ${
+                    draft.soundEffectsMuted
+                      ? 'border-zinc-700 bg-[#09090B] text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
+                      : 'border-[#E11D48]/60 bg-[#E11D48]/15 text-rose-200 hover:bg-[#E11D48]/25'
+                  }`}
+                >
+                  {draft.soundEffectsMuted ? (
+                    <>
+                      <VolumeX className="h-3.5 w-3.5" />
+                      <span>Muted</span>
+                    </>
+                  ) : (
+                    <>
+                      <Volume2 className="h-3.5 w-3.5 text-[#E11D48]" />
+                      <span>Enabled</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {!draft.soundEffectsMuted && isSoundEffectsSupported() && (
+                <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-zinc-800/70 pt-2.5">
+                  <span className="mr-1 text-[11px] text-zinc-500">Test cues:</span>
+                  <button
+                    type="button"
+                    data-sound="silent"
+                    onClick={() => playUiClick()}
+                    className="rounded border border-zinc-800 bg-[#09090B] px-2 py-0.5 text-[11px] text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white whitespace-nowrap"
+                  >
+                    Click
+                  </button>
+                  <button
+                    type="button"
+                    data-sound="silent"
+                    onClick={() => playMessageSend()}
+                    className="rounded border border-zinc-800 bg-[#09090B] px-2 py-0.5 text-[11px] text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white whitespace-nowrap"
+                  >
+                    Send
+                  </button>
+                  <button
+                    type="button"
+                    data-sound="silent"
+                    onClick={() => playStreamComplete()}
+                    className="rounded border border-zinc-800 bg-[#09090B] px-2 py-0.5 text-[11px] text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white whitespace-nowrap"
+                  >
+                    Complete
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 

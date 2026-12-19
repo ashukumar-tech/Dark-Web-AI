@@ -84,15 +84,15 @@ export const TopBar: React.FC<TopBarProps> = ({
   onAnalyzeBulletin,
 }) => {
   const [tickerPaused, setTickerPaused] = useState(false);
-  const [tickerCollapsed, setTickerCollapsed] = useState(false);
+  const [tickerCollapsed, setTickerCollapsed] = useState(true);
   const activeStatus = STATUS_CONFIG[status];
 
   const modeLabel =
     settings.runtimeMode === 'demo'
       ? 'Demo'
       : settings.runtimeMode === 'builtin'
-      ? 'Built-in AI'
-      : '/v1 API';
+      ? 'Built-in'
+      : '/v1';
 
   return (
     <header className="shrink-0 border-b border-zinc-800/70 bg-[#08090C]/95 backdrop-blur-sm">
@@ -114,12 +114,6 @@ export const TopBar: React.FC<TopBarProps> = ({
             <h2 className="truncate font-display text-sm font-semibold tracking-tight text-zinc-100">
               {chatTitle}
             </h2>
-            <span className="hidden md:inline text-zinc-700" aria-hidden="true">
-              /
-            </span>
-            <span className="hidden md:inline truncate font-mono text-[11px] text-zinc-400 max-w-[170px]">
-              {settings.model || 'Select model'}
-            </span>
           </div>
         </div>
 
@@ -184,6 +178,21 @@ export const TopBar: React.FC<TopBarProps> = ({
 
           <button
             type="button"
+            onClick={() => setTickerCollapsed((prev) => !prev)}
+            aria-pressed={!tickerCollapsed}
+            title={tickerCollapsed ? 'Show live CISA KEV threat ticker' : 'Hide threat ticker'}
+            className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48] whitespace-nowrap shrink-0 ${
+              !tickerCollapsed
+                ? 'border-[#E11D48]/60 bg-[#E11D48]/15 text-rose-200'
+                : 'border-zinc-800/90 bg-[#09090B] text-zinc-400 hover:border-zinc-700 hover:text-zinc-100'
+            }`}
+          >
+            <ShieldAlert className={`h-3.5 w-3.5 ${!tickerCollapsed ? 'text-[#E11D48]' : ''}`} />
+            <span className="hidden lg:inline">Intel</span>
+          </button>
+
+          <button
+            type="button"
             onClick={onOpenSettings}
             aria-label="Open API settings"
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-zinc-800/90 bg-[#09090B] px-2.5 text-xs font-medium text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48] whitespace-nowrap shrink-0"
@@ -194,8 +203,8 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       </div>
 
-      {/* Live Scrolling Cybersecurity Threat Ticker Banner */}
-      {!tickerCollapsed ? (
+      {/* Live Scrolling Cybersecurity Threat Ticker Banner (hidden by default for clean UI) */}
+      {!tickerCollapsed && (
         <div
           aria-label="Live cybersecurity threat intelligence ticker"
           className="flex h-7 items-center gap-3 border-t border-zinc-800/60 bg-[#09090B]/80 px-4 sm:px-6"
@@ -301,18 +310,6 @@ export const TopBar: React.FC<TopBarProps> = ({
               <X className="h-3 w-3" />
             </button>
           </div>
-        </div>
-      ) : (
-        <div className="flex h-6 items-center justify-between border-t border-zinc-800/50 bg-[#09090B]/60 px-4 sm:px-6 text-[11px] text-zinc-500">
-          <span className="truncate">Threat intel ticker hidden</span>
-          <button
-            type="button"
-            onClick={() => setTickerCollapsed(false)}
-            className="inline-flex items-center gap-1 font-medium text-zinc-400 transition-colors hover:text-zinc-200 whitespace-nowrap shrink-0"
-          >
-            <ShieldAlert className="h-3 w-3 text-[#E11D48]" />
-            <span>Show ticker</span>
-          </button>
         </div>
       )}
     </header>

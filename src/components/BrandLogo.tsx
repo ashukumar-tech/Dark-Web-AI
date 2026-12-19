@@ -20,7 +20,7 @@ const ICON_CLASSES: Record<NonNullable<BrandLogoProps['size']>, string> = {
   lg: 'h-7 w-7',
 };
 
-export const DARK_WEB_AI_LOGO_URL = '/src/assets/images/dark_web_ai_logo_1797663883846.jpg';
+export const DARK_WEB_AI_LOGO_URL = './src/assets/images/dark_web_ai_logo_1797663883846.jpg';
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({ size = 'sm', className = '' }) => {
   const [failed, setFailed] = useState(false);

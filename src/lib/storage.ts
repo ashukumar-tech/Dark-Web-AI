@@ -163,6 +163,7 @@ export const DEFAULT_SETTINGS: ApiSettings = {
   savedModels: [],
   activeProfileId: null,
   theme: DEFAULT_THEME,
+  soundEffectsMuted: false,
 };
 
 export function loadSessions(): ChatSession[] {
@@ -285,6 +286,7 @@ export function loadSettings(): ApiSettings {
           ? (parsed.theme?.oledTint as OledTintId)
           : DEFAULT_THEME.oledTint,
       },
+      soundEffectsMuted: Boolean(parsed.soundEffectsMuted),
     };
   } catch {
     return { ...DEFAULT_SETTINGS };

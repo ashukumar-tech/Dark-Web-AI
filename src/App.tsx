@@ -29,6 +29,12 @@ import {
 } from './lib/storage';
 import { applyThemeToDocument } from './lib/theme';
 import {
+  playMessageSend,
+  playStreamComplete,
+  playUiClick,
+  setSoundEffectsMuted,
+} from './lib/soundEffects';
+import {
   ApiSettings,
   ChatMessage,
   ChatSession,
@@ -145,6 +151,34 @@ export default function App() {
   useEffect(() => {
     applyThemeToDocument(settings.theme);
   }, [settings.theme]);
+
+  useEffect(() => {
+    setSoundEffectsMuted(settings.soundEffectsMuted);
+  }, [settings.soundEffectsMuted]);
+
+  // Subtle Web Audio feedback on interactive UI button clicks
+  useEffect(() => {
+    const handleDocumentClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      const interactive = target.closest(
+        'button, [role="button"], select, input[type="checkbox"], input[type="radio"]'
+      );
+      if (!interactive) return;
+      if (
+        interactive.hasAttribute('disabled') ||
+        interactive.getAttribute('aria-disabled') === 'true'
+      ) {
+        return;
+      }
+      const soundAttr = interactive.getAttribute('data-sound');
+      if (soundAttr === 'send' || soundAttr === 'silent') return;
+      playUiClick();
+    };
+
+    document.addEventListener('click', handleDocumentClick);
+    return () => document.removeEventListener('click', handleDocumentClick);
+  }, []);
 
   useEffect(() => {
     saveSidebarOpen(sidebarOpen);
@@ -430,6 +464,7 @@ export default function App() {
       }
 
       setConnectionStatus('connected');
+      playStreamComplete();
       if (autoVoiceOutputRef.current && accumulated.trim().length > 0) {
         speakMessageRef.current(assistantMsgId, accumulated);
       }
@@ -483,6 +518,8 @@ export default function App() {
   const handleSendPrompt = async (overridePrompt?: string) => {
     const text = (overridePrompt ?? input).trim();
     if (!text || isStreaming) return;
+
+    playMessageSend();
 
     if (!overridePrompt) {
       setInput('');
@@ -730,7 +767,7 @@ export default function App() {
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
             {!bgImageFailed ? (
               <img
-                src="/src/assets/images/anonymous_group_bg_1797663882581.jpg"
+                src="./src/assets/images/anonymous_group_bg_1797663882581.jpg"
                 alt="Anonymous collective silhouette background"
                 referrerPolicy="no-referrer"
                 onError={() => setBgImageFailed(true)}

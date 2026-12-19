@@ -1,6 +1,8 @@
 appId: com.arnzo.darkwebai
 productName: Dark Web AI
 copyright: Copyright © 2026 arnzo.com
+npmRebuild: false
+buildDependenciesFromSource: false
 directories:
   output: release
 files:
@@ -8,6 +10,10 @@ files:
   - electron/**/*
   - package.json
 extraMetadata:
+  name: dark-web-ai
+  version: 1.0.0
+  description: Dark Web AI desktop application by arnzo.com
+  author: arnzo.com
   main: electron/main.cjs
 win:
   target:

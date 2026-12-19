@@ -160,17 +160,12 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
             >
               <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 text-[#E11D48]" />
               <span className="font-medium text-zinc-300 whitespace-nowrap shrink-0">
-                System
+                System Prompt
               </span>
-              {!systemExpanded && (
-                <span className="truncate text-zinc-500">
-                  {systemPrompt.trim() || 'None'}
-                </span>
-              )}
               {systemExpanded ? (
-                <ChevronUp className="ml-auto h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                <ChevronUp className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
               ) : (
-                <ChevronDown className="ml-auto h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                <ChevronDown className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
               )}
             </button>
 
@@ -509,6 +504,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
                   onClick={triggerSend}
                   disabled={!input.trim()}
                   aria-label="Send message"
+                  data-sound="send"
                   className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#E11D48] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#BE123C] disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap shrink-0"
                 >
                   <span>Send</span>

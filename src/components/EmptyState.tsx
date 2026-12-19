@@ -81,37 +81,28 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => {
   const activePresetId = matchSystemPromptPresetId(systemPrompt);
 
-  const modeSummary =
-    settings.runtimeMode === 'demo'
-      ? 'Private multi-model AI workspace by arnzo.com — running locally in Demo Simulator.'
-      : settings.runtimeMode === 'builtin'
-      ? `Connected to Built-in AI (${settings.model}) with optional real-time web grounding.`
-      : `Connected to ${settings.baseUrl} using ${settings.model || 'your active model'}.`;
-
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col justify-center py-8 sm:py-12">
       {/* Calm Hero Header */}
-      <div className="mb-8 flex flex-col gap-3">
-        <div className="flex items-center gap-3.5">
-          <BrandLogo size="lg" />
-          <div className="min-w-0">
-            <div className="flex items-baseline gap-2.5">
-              <h1 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl text-balance">
-                Dark Web AI
-              </h1>
-              <a
-                href="https://arnzo.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-medium text-zinc-400 transition-colors hover:text-[#E11D48] whitespace-nowrap"
-              >
-                by arnzo.com
-              </a>
-            </div>
-            <p className="mt-1 text-sm leading-relaxed text-zinc-400">
-              {modeSummary}
-            </p>
+      <div className="mb-7 flex items-center gap-3.5">
+        <BrandLogo size="lg" />
+        <div className="min-w-0">
+          <div className="flex items-baseline gap-2.5">
+            <h1 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl text-balance">
+              Dark Web AI
+            </h1>
+            <a
+              href="https://arnzo.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-medium text-zinc-500 transition-colors hover:text-[#E11D48] whitespace-nowrap"
+            >
+              arnzo.com
+            </a>
           </div>
+          <p className="mt-0.5 text-xs text-zinc-400">
+            Private multi-model AI workspace
+          </p>
         </div>
       </div>
 
@@ -209,25 +200,18 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       </div>
 
       {/* Clean Starter Grid */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {STARTER_PROMPTS.map((item) => (
           <button
             key={item.title}
             type="button"
             onClick={() => onSelectPrompt(item.prompt)}
-            className="group flex flex-col justify-between rounded-xl border border-zinc-800/80 bg-[#09090B]/88 backdrop-blur-xs p-4 text-left transition-colors hover:border-zinc-700 hover:bg-[#0D0E12]/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
+            className="group flex items-center justify-between gap-3 rounded-xl border border-zinc-800/80 bg-[#09090B]/88 backdrop-blur-xs px-4 py-3.5 text-left transition-colors hover:border-zinc-700 hover:bg-[#0D0E12]/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
           >
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-display text-sm font-medium text-zinc-100 group-hover:text-white">
-                  {item.title}
-                </span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#E11D48]" />
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
-                {item.description}
-              </p>
-            </div>
+            <span className="truncate font-display text-xs font-medium text-zinc-200 group-hover:text-white">
+              {item.title}
+            </span>
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#E11D48]" />
           </button>
         ))}
       </div>

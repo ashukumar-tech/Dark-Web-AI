@@ -48,17 +48,6 @@ function formatShortDate(timestamp: number): string {
   }).format(date);
 }
 
-function getEndpointSummary(settings: ApiSettings): string {
-  if (settings.runtimeMode === 'demo') return 'Demo mode · Local simulator';
-  if (settings.runtimeMode === 'builtin') return 'Built-in AI · Server engine';
-  try {
-    const url = new URL(settings.baseUrl);
-    return url.host;
-  } catch {
-    return settings.baseUrl || 'Custom endpoint';
-  }
-}
-
 export const Sidebar: React.FC<SidebarProps> = ({
   open,
   onCloseMobile,
@@ -70,7 +59,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onRenameSession,
   onDeleteSession,
   onOpenSettings,
-  settings,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -171,7 +159,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             {filteredSessions.map((session) => {
               const isActive = session.id === activeSessionId;
               const isEditing = editingId === session.id;
-              const msgCount = session.messages.length;
 
               return (
                 <li key={session.id}>
@@ -230,18 +217,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           </button>
                         </div>
                       ) : (
-                        <>
+                        <div className="flex items-center justify-between gap-2">
                           <p className="truncate text-xs font-medium leading-snug">
                             {session.title}
                           </p>
-                          <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-zinc-500 tabular-nums">
-                            <span>
-                              {msgCount} {msgCount === 1 ? 'msg' : 'msgs'}
-                            </span>
-                            <span aria-hidden="true">·</span>
-                            <span>{formatShortDate(session.updatedAt)}</span>
-                          </div>
-                        </>
+                          <span className="text-[10px] text-zinc-600 tabular-nums shrink-0 group-hover:hidden">
+                            {formatShortDate(session.updatedAt)}
+                          </span>
+                        </div>
                       )}
                     </div>
 
@@ -284,15 +267,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onOpenSettings();
             onCloseMobile();
           }}
-          className="flex w-full items-center justify-between gap-2 rounded-lg border border-zinc-800 bg-[#08090C] px-3 py-2.5 text-left transition-colors hover:border-zinc-700 hover:bg-[#111216] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
+          className="flex w-full items-center justify-between gap-2 rounded-lg border border-zinc-800/80 bg-[#08090C] px-3 py-2 text-left transition-colors hover:border-zinc-700 hover:bg-[#111216] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
         >
-          <div className="min-w-0">
-            <p className="text-xs font-medium text-zinc-200">Settings & API</p>
-            <p className="truncate font-mono text-[11px] text-zinc-500">
-              {getEndpointSummary(settings)}
-            </p>
-          </div>
-          <Settings2 className="h-4 w-4 shrink-0 text-zinc-400" />
+          <span className="text-xs font-medium text-zinc-200">Settings &amp; API</span>
+          <Settings2 className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
         </button>
 
         <div className="flex items-center justify-between px-1 text-[11px] text-zinc-500">
